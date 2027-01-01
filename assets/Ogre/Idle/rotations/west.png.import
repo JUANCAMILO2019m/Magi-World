@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0mbvbqljraf4"
-path="res://.godot/imported/walk_left.png-406ce83114633366f6c90d4e28071869.ctex"
+uid="uid://dq7qb6rkfow8e"
+path="res://.godot/imported/west.png-0bd9f9b76ec90fd3d095659215d20873.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/walk_left.png"
-dest_files=["res://.godot/imported/walk_left.png-406ce83114633366f6c90d4e28071869.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/west.png"
+dest_files=["res://.godot/imported/west.png-0bd9f9b76ec90fd3d095659215d20873.ctex"]
 
 [params]
 

@@ -8,7 +8,7 @@ size = Vector2(47, 43)
 
 [node name="MagicOrb" type="Area2D" unique_id=654205468]
 collision_layer = 4
-collision_mask = 2
+collision_mask = 10
 script = ExtResource("1_ly0s7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=419882383]

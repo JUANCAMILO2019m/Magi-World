@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://blo53h7u3lkvw"]
+
+[ext_resource type="Texture2D" uid="uid://bdggipx885dam" path="res://vfx/magit-teleport/sprite-sheet.png" id="1_iffmi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4im8"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(0, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ox5g"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(40, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lecvb"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(80, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax56r"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(120, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llosc"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(160, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnba6"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(200, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a85rp"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(240, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7ayk"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(280, 64, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33x2g"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(0, 128, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mv0f"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(0, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5tyv"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(40, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l76i2"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(80, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rflx5"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(120, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwqu7"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(160, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luk4c"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(200, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbbnx"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(240, 0, 40, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sajev"]
+atlas = ExtResource("1_iffmi")
+region = Rect2(280, 0, 40, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_737vt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4im8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ox5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lecvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ax56r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llosc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnba6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a85rp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7ayk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33x2g")
+}],
+"loop": 0,
+"name": &"teleport_in",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mv0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5tyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l76i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rflx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwqu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luk4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbbnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sajev")
+}],
+"loop": 0,
+"name": &"teleport_out",
+"speed": 12.0
+}]
+
+[node name="Teleport" type="AnimatedSprite2D" unique_id=837372449]
+sprite_frames = SubResource("SpriteFrames_737vt")
+animation = &"teleport_out"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbv40ew6uqc0g"
-path="res://.godot/imported/Hit.png-82fe320001741028b526fbcf063fe28e.ctex"
+uid="uid://c77p2vr75ucfa"
+path="res://.godot/imported/south-west.png-cfe0d6f61e12edbbacbcc6df6fb90ce6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/Hit.png"
-dest_files=["res://.godot/imported/Hit.png-82fe320001741028b526fbcf063fe28e.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/south-west.png"
+dest_files=["res://.godot/imported/south-west.png-cfe0d6f61e12edbbacbcc6df6fb90ce6.ctex"]
 
 [params]
 

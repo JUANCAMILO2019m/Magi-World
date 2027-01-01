@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://byw0nnk7e51er" path="res://assets/wizard/attack/attack/rotations/north.png" id="5_6eyey"]
 [ext_resource type="Resource" uid="uid://od88hkj6shly" path="res://resources/spell/beam_spell_data.tres" id="6_lkdrv"]
 [ext_resource type="Texture2D" uid="uid://dbioxnp6tj7ns" path="res://assets/wizard/walk/walk.png" id="7_lkdrv"]
+[ext_resource type="Resource" uid="uid://c3gmt6kq3l0wr" path="res://resources/stats/player_stats_data.tres" id="7_p7iby"]
+[ext_resource type="Resource" uid="uid://djx42k2xvbi18" path="res://resources/spell/Teleport.tres" id="8_0rnld"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o8l0h"]
 radius = 14.56022
@@ -414,10 +416,12 @@ animations = [{
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mdl7e"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=74919741]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=74919741 groups=["player"]]
 collision_mask = 2
 script = ExtResource("1_3li8b")
 spells = Array[ExtResource("2_o4126")]([ExtResource("3_lkdrv"), ExtResource("4_p7iby"), ExtResource("5_0rnld"), ExtResource("6_lkdrv")])
+stats = ExtResource("7_p7iby")
+teleport_spell = ExtResource("8_0rnld")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=584759482]
 position = Vector2(0, 5)

@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 @export var spells: Array[Spell] = []
+@export var stats: PlayerStats
+@export var teleport_distance: float = 120.0
+@export var teleport_cooldown: float = 3.0
+@export var teleport_spell: Spell
 
-const SPEED = 200.0
 const WALK_HOLD_TIME = 0.15
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -13,6 +16,9 @@ var hold_timer: float = 0.0
 var is_attacking: bool = false
 var can_attack: bool = true
 var current_spell_index: int = 0
+var current_health: int
+var can_teleport: bool = true
+var choosing_teleport: bool = false
 
 var active_beam: Node = null
 var channeling_spell: Spell = null
@@ -20,6 +26,12 @@ var channeling_spell: Spell = null
 
 func _ready() -> void:
 	print("MAGO INICIADO")
+
+	if stats == null:
+		stats = PlayerStats.new()
+
+	current_health = stats.get_max_health()
+	print("Nivel: ", stats.level, " | Vida: ", current_health, "/", stats.get_max_health())
 
 
 func _physics_process(delta: float) -> void:
@@ -30,8 +42,10 @@ func _physics_process(delta: float) -> void:
 		"ui_up",
 		"ui_down"
 	)
-
-	# Si se suelta la tecla de ataque mientras se canaliza un beam, detenerlo
+	
+	if Input.is_action_just_pressed("show_stats"):
+		show_stats()
+	
 	if channeling_spell != null and Input.is_action_just_released("attack"):
 		stop_channel()
 
@@ -39,7 +53,30 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
+	
+	# Activar modo de selección
+	if Input.is_action_just_pressed("teleport") and can_teleport:
+		if teleport_spell != null:
+			choosing_teleport = true
+			print("Selecciona el destino del teletransporte")
 
+# Mientras seleccionamos el destino
+	if choosing_teleport:
+
+		velocity = Vector2.ZERO
+		play_idle()
+
+		# Cancelar con Escape
+		if Input.is_action_just_pressed("ui_cancel"):
+			choosing_teleport = false
+			return
+
+	# Confirmar destino con clic izquierdo
+	if Input.is_action_just_pressed("teleport_click"):
+		choosing_teleport = false
+		use_teleport(get_global_mouse_position())
+		return
+		
 	if direction != Vector2.ZERO:
 		last_attack_direction = direction.normalized()
 
@@ -84,7 +121,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and can_attack:
 		launch_magic()
 
-	velocity = direction * SPEED
+	velocity = direction * stats.get_speed()
 	move_and_slide()
 
 
@@ -116,8 +153,7 @@ func launch_magic() -> void:
 		return
 
 	var spell: Spell = spells[current_spell_index]
-
-	# Hechizos canalizados (como el beam) usan su propio flujo
+	
 	if spell.is_channeled:
 		start_channel(spell)
 		return
@@ -196,4 +232,136 @@ func spawn_projectile(spell: Spell) -> Node:
 
 	projectile.setup(last_attack_direction)
 
+	if projectile.has_method("set_damage_multiplier"):
+		projectile.set_damage_multiplier(stats.get_damage_multiplier())
+
 	return projectile
+
+
+func take_damage(amount: int) -> void:
+	current_health -= amount
+	print("Jugador recibió daño: ", amount, " | Vida: ", current_health, "/", stats.get_max_health())
+	if current_health <= 0:
+		print("Jugador derrotado")
+
+
+func add_experience(amount: int) -> void:
+	var leveled_up = stats.add_xp(amount)
+	print("XP ganada: ", amount, " | Total: ", stats.current_xp, "/", stats.xp_to_next_level)
+
+	if leveled_up:
+		on_level_up()
+
+
+func on_level_up() -> void:
+	print("¡SUBISTE DE NIVEL! Ahora eres nivel ", stats.level)
+	current_health = stats.get_max_health()
+	
+func show_stats() -> void:
+	print("========== ESTADÍSTICAS DEL MAGO ==========")
+	print("Nivel: ", stats.level)
+	print("Experiencia: ", stats.current_xp, "/", stats.xp_to_next_level)
+	print("Vida: ", current_health, "/", stats.get_max_health())
+	print("Velocidad: ", stats.get_speed())
+	print("Multiplicador de daño: ", stats.get_damage_multiplier())
+	print("===========================================")
+	
+func cast_teleport(spell: Spell, target_position: Vector2) -> void:
+
+	is_attacking = true
+	velocity = Vector2.ZERO
+
+	# Calcular distancia entre jugador y mouse
+	var movement = target_position - global_position
+
+	# Limitar distancia máxima
+	if movement.length() > spell.teleport_distance:
+		movement = movement.normalized() * spell.teleport_distance
+
+	# Comprobar obstáculos
+	if test_move(global_transform, movement):
+		is_attacking = false
+		play_idle()
+		return
+
+	# Ocultar mago
+	animated_sprite.visible = false
+
+	# Animación de desaparición
+	await play_teleport_effect(
+		spell,
+		"teleport_out",
+		global_position
+	)
+
+	# Teletransportar al destino
+	global_position += movement
+
+	# Animación de aparición
+	await play_teleport_effect(
+		spell,
+		"teleport_in",
+		global_position
+	)
+
+	# Mostrar mago
+	animated_sprite.visible = true
+
+	is_attacking = false
+	play_idle()
+func play_teleport_effect(
+	spell: Spell,
+	animation_name: String,
+	effect_position: Vector2
+) -> void:
+
+	print("===== PRUEBA TELEPORT =====")
+	print("Animación solicitada: ", animation_name)
+	print("Escena asignada: ", spell.teleport_effect_scene)
+
+	if spell.teleport_effect_scene == null:
+		print("ERROR: No hay escena asignada")
+		return
+
+	var effect = spell.teleport_effect_scene.instantiate()
+
+	print("Escena instanciada: ", effect)
+
+	if not effect is AnimatedSprite2D:
+		print("ERROR: La raíz no es AnimatedSprite2D")
+		effect.queue_free()
+		return
+
+	get_tree().current_scene.add_child(effect)
+
+	effect.global_position = effect_position
+
+	print("Posición del efecto: ", effect.global_position)
+	print("Animaciones disponibles: ", effect.sprite_frames.get_animation_names())
+
+	if not effect.sprite_frames.has_animation(animation_name):
+		print("ERROR: No existe esta animación")
+		effect.queue_free()
+		return
+
+	effect.visible = true
+	effect.play(animation_name)
+
+	print("Reproduciendo: ", effect.animation)
+	print("¿Está reproduciéndose?: ", effect.is_playing())
+
+	await effect.animation_finished
+
+	print("Animación terminada")
+
+	effect.queue_free()
+	
+func use_teleport(target_position: Vector2) -> void:
+	if not can_teleport:
+		return
+	if teleport_spell == null:
+		return
+	can_teleport = false
+	await cast_teleport(teleport_spell, target_position)
+	await get_tree().create_timer(teleport_cooldown).timeout
+	can_teleport = true

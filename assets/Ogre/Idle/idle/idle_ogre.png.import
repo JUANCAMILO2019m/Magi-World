@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk41w8apqaiu8"
-path="res://.godot/imported/walk_down.png-9d5c606d5c4901bd8875772dbbc5be14.ctex"
+uid="uid://rimc1bhh6bng"
+path="res://.godot/imported/idle_ogre.png-37a339f222165f8103e0d3ca4d8364a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/walk_down.png"
-dest_files=["res://.godot/imported/walk_down.png-9d5c606d5c4901bd8875772dbbc5be14.ctex"]
+source_file="res://assets/Ogre/Idle/idle/idle_ogre.png"
+dest_files=["res://.godot/imported/idle_ogre.png-37a339f222165f8103e0d3ca4d8364a9.ctex"]
 
 [params]
 
