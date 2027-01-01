@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7u6qmq7vrs1b"
-path="res://.godot/imported/Jump.png-4643e0a55c5abe74ef8f0725d3fd005b.ctex"
+uid="uid://cmte72kjqiff0"
+path="res://.godot/imported/south-east.png-b2d04316921698592c7a4276d583045e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/Jump.png"
-dest_files=["res://.godot/imported/Jump.png-4643e0a55c5abe74ef8f0725d3fd005b.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/south-east.png"
+dest_files=["res://.godot/imported/south-east.png-b2d04316921698592c7a4276d583045e.ctex"]
 
 [params]
 

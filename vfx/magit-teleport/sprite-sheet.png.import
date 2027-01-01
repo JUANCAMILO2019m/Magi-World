@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://docdwe55qivwb"
-path="res://.godot/imported/walk_right.png-34be4779337f18d5e2326d69ca5dc841.ctex"
+uid="uid://bdggipx885dam"
+path="res://.godot/imported/sprite-sheet.png-07d8f1a5258d8c6843675fb108e8192a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/walk_right.png"
-dest_files=["res://.godot/imported/walk_right.png-34be4779337f18d5e2326d69ca5dc841.ctex"]
+source_file="res://vfx/magit-teleport/sprite-sheet.png"
+dest_files=["res://.godot/imported/sprite-sheet.png-07d8f1a5258d8c6843675fb108e8192a.ctex"]
 
 [params]
 

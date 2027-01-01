@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://djx42k2xvbi18"]
+
+[ext_resource type="PackedScene" uid="uid://blo53h7u3lkvw" path="res://scenes/TeleportEffect.tscn" id="1_nad4g"]
+[ext_resource type="Script" uid="uid://bfmiuaec10t3l" path="res://scripts/spell.gd" id="1_qljwm"]
+
+[resource]
+script = ExtResource("1_qljwm")
+spell_name = "Teleport"
+is_teleport = true
+teleport_effect_scene = ExtResource("1_nad4g")
+metadata/_custom_type_script = "uid://bfmiuaec10t3l"

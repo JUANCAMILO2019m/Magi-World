@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3rresca4tsc4"
-path="res://.godot/imported/Fall.png-071b9699f1f38eb243f69c5c1a41aa92.ctex"
+uid="uid://dufrb52a0jhyf"
+path="res://.godot/imported/north-east.png-23e1bee2d47386324ad84b1bb30552d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/Fall.png"
-dest_files=["res://.godot/imported/Fall.png-071b9699f1f38eb243f69c5c1a41aa92.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/north-east.png"
+dest_files=["res://.godot/imported/north-east.png-23e1bee2d47386324ad84b1bb30552d9.ctex"]
 
 [params]
 

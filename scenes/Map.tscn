@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://di3wuu8gw4pgq" path="res://assets/Pixel Crawler - Free Pack/Environment/Tilesets/Floors_Tiles.png" id="2_xkm8s"]
 [ext_resource type="Texture2D" uid="uid://d1xeoa07jp7jt" path="res://assets/TILESET VILLAGE TOP DOWN/HOUSE 1 - DAY.png" id="3_tm3qm"]
 [ext_resource type="PackedScene" uid="uid://jx3uju3vdstr" path="res://scenes/Player.tscn" id="3_xkm8s"]
+[ext_resource type="Script" uid="uid://bn4d6etsimkx0" path="res://scenes/EnemySpawner.gd" id="4_inly4"]
+[ext_resource type="PackedScene" uid="uid://dumdpdnwias75" path="res://scenes/Enemy.tscn" id="5_41ykk"]
 [ext_resource type="Texture2D" uid="uid://dj1dncotri42q" path="res://assets/TILESET VILLAGE TOP DOWN/TREE 3 - DAY.png" id="6_inly4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tm3qm"]
@@ -715,6 +717,20 @@ tile_set = SubResource("TileSet_inly4")
 
 [node name="YSortObjects" type="Node2D" parent="." unique_id=1563420598]
 y_sort_enabled = true
+
+[node name="EnemySpawner" type="Node2D" parent="YSortObjects" unique_id=672042123]
+position = Vector2(-88, 88)
+script = ExtResource("4_inly4")
+enemy_scene = ExtResource("5_41ykk")
+
+[node name="SpawnPoint1" type="Marker2D" parent="YSortObjects/EnemySpawner" unique_id=2120542558]
+position = Vector2(-80, 0)
+
+[node name="SpawnPoint2" type="Marker2D" parent="YSortObjects/EnemySpawner" unique_id=807766423]
+position = Vector2(64, 24)
+
+[node name="SpawnPoint3" type="Marker2D" parent="YSortObjects/EnemySpawner" unique_id=380938409]
+position = Vector2(-80, -48)
 
 [node name="CharacterBody2D" parent="YSortObjects" unique_id=74919741 instance=ExtResource("3_xkm8s")]
 y_sort_enabled = true

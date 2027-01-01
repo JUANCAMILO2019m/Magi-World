@@ -1,0 +1,36 @@
+{
+  "group_id": "42f17809-6db2-4747-87d5-ee0c7dd70d96",
+  "states": [
+    {
+      "character": {
+        "id": "f88b99be-5bcc-41b6-8965-aba251950185",
+        "name": "Idle",
+        "prompt": "a huge muscular green ogre warrior with large tusks, massive arms, a broad chest, bare upper body and an angry expression",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2027-01-01T17:42:36.831440+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2027-01-01T17:44:05.541953"
+}

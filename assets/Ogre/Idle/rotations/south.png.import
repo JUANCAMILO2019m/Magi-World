@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwd05xjdxu8k7"
-path="res://.godot/imported/Attack2.png-86423bbb83470b4b46ff66d0cc1f8126.ctex"
+uid="uid://5sromdcjr04e"
+path="res://.godot/imported/south.png-e670818fc2399b4c049e989be724e5b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/Attack2.png"
-dest_files=["res://.godot/imported/Attack2.png-86423bbb83470b4b46ff66d0cc1f8126.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/south.png"
+dest_files=["res://.godot/imported/south.png-e670818fc2399b4c049e989be724e5b6.ctex"]
 
 [params]
 

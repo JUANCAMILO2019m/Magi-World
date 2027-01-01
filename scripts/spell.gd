@@ -24,3 +24,10 @@ class_name Spell
 
 # Para hechizos canalizados
 @export var is_channeled: bool = false
+
+# Hechizo de teletransporte
+@export var is_teleport: bool = false
+
+@export var teleport_distance: float = 120.0
+
+@export var teleport_effect_scene: PackedScene

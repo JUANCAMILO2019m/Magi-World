@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h7rd3uh55clg"
-path="res://.godot/imported/Idle.png-8a949f5bd3e56e13940ecd42c4c6c131.ctex"
+uid="uid://ymo7ktrkfqst"
+path="res://.godot/imported/north.png-3c9aa514eb44bdc540fc0e9bddf4ecca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wizard Pack/Idle.png"
-dest_files=["res://.godot/imported/Idle.png-8a949f5bd3e56e13940ecd42c4c6c131.ctex"]
+source_file="res://assets/Ogre/Idle/rotations/north.png"
+dest_files=["res://.godot/imported/north.png-3c9aa514eb44bdc540fc0e9bddf4ecca.ctex"]
 
 [params]
 
