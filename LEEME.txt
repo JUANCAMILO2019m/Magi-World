@@ -1,0 +1,16 @@
+MAGI WORLD - PVFX FOUNDRY STRICT (Godot 4)
+
+1. Extract this archive into the ROOT of your Godot project (the folder containing project.godot).
+2. It creates vfx/ with three strict/grid effects and the Godot 4 importer.
+3. In Godot, wait for the FileSystem scan to finish.
+4. Open res://vfx/pvfx_import.gd in the Script editor.
+5. Run the EditorScript with Ctrl+Shift+X (or Script > Run, depending on editor layout).
+6. The importer creates one .tres SpriteFrames resource in each effect folder.
+
+Effects:
+- arcane-cast: 13 frames, 64x64 source cells, 70 ms/frame, one-shot.
+- arcane-orb-projectile: 27 frames, 128x52 source cells, 60 ms/frame, one-shot.
+- magic-hit: 14 frames, 48x48 source cells, 60 ms/frame, one-shot.
+
+Keep each manifest.json next to its sprite-sheet.png. Do not rename either file.
+Set AnimatedSprite2D.texture_filter to Nearest for crisp pixel art.
