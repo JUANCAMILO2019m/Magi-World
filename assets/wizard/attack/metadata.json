@@ -1,0 +1,36 @@
+{
+  "group_id": "7f289aad-ff8a-434a-8bbc-6aae2c57c7d6",
+  "states": [
+    {
+      "character": {
+        "id": "c090f975-0915-41b6-bd18-58e36d7d57a6",
+        "name": "attack",
+        "prompt": "Wizard with a staff",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "high top-down",
+        "created_at": "2026-12-31T19:52:49.168890+00:00"
+      },
+      "folder": "attack",
+      "frames": {
+        "rotations": {
+          "south": "attack/rotations/south.png",
+          "south-east": "attack/rotations/south-east.png",
+          "east": "attack/rotations/east.png",
+          "north-east": "attack/rotations/north-east.png",
+          "north": "attack/rotations/north.png",
+          "north-west": "attack/rotations/north-west.png",
+          "west": "attack/rotations/west.png",
+          "south-west": "attack/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-31T21:35:26.871647"
+}

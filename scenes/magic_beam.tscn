@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cm28db8hpx3ar"]
+
+[ext_resource type="Script" uid="uid://dqdsriwjha3yc" path="res://scenes/MagicBeam.gd" id="1_oxi5l"]
+[ext_resource type="Texture2D" uid="uid://dw5pyq5wlknfb" path="res://vfx/arcane_beam/sprite-sheet.png" id="2_5hxpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hxpf"]
+size = Vector2(48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmf40"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(0, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2j8q"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(168, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7h2a"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(336, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l6lg"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(504, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18mos"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(672, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vunme"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(840, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ecid"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(1008, 0, 168, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwyeg"]
+atlas = ExtResource("2_5hxpf")
+region = Rect2(1176, 0, 168, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqsst"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmf40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2j8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7h2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l6lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18mos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vunme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ecid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwyeg")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[node name="MagicBeam" type="Area2D" unique_id=1684843938]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_oxi5l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1299128793]
+position = Vector2(144, 0)
+shape = SubResource("RectangleShape2D_5hxpf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=449395698]
+position = Vector2(104, 0)
+sprite_frames = SubResource("SpriteFrames_bqsst")
+animation = &"fly"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1266773925]
+position = Vector2(32, 0)

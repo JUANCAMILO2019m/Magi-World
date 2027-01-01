@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://dws2tkxpl1vg0"]
+
+[ext_resource type="PackedScene" uid="uid://bdy84e5prp7at" path="res://scenes/MagicOrb.tscn" id="1_05chg"]
+[ext_resource type="Script" uid="uid://bfmiuaec10t3l" path="res://scripts/spell.gd" id="1_12bos"]
+
+[resource]
+script = ExtResource("1_12bos")
+spell_name = "Orbe Magico"
+projectile_scene = ExtResource("1_05chg")
+metadata/_custom_type_script = "uid://bfmiuaec10t3l"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://d36cxvea2ltom"]
+
+[ext_resource type="PackedScene" uid="uid://dpe5ye21i2arl" path="res://scenes/MagicProjectile.tscn" id="1_dqsfi"]
+[ext_resource type="Script" uid="uid://bfmiuaec10t3l" path="res://scripts/spell.gd" id="1_wnjaa"]
+
+[resource]
+script = ExtResource("1_wnjaa")
+spell_name = "Proyectil Mágico"
+projectile_scene = ExtResource("1_dqsfi")
+metadata/_custom_type_script = "uid://bfmiuaec10t3l"
