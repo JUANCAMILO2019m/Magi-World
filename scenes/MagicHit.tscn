@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bktdv6si8o2mx"]
+
+[ext_resource type="Script" uid="uid://cncmpvrt0s8rw" path="res://scenes/MagicHit.gd" id="1_bqsst"]
+[ext_resource type="SpriteFrames" uid="uid://bem5yd5weomm" path="res://vfx/magic-hit/hit_spell.tres" id="2_piace"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i0i2w"]
+size = Vector2(39, 37)
+
+[node name="MagicHit" type="Area2D" unique_id=1803273251]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_bqsst")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=366794582]
+sprite_frames = ExtResource("2_piace")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469208764]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_i0i2w")

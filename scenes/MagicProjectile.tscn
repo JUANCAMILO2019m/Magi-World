@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dpe5ye21i2arl"]
+
+[ext_resource type="Script" uid="uid://b07mlp2u6bwy" path="res://scenes/MagicProjectile.gd" id="1_swvrg"]
+[ext_resource type="SpriteFrames" uid="uid://dyfyvl06sww78" path="res://vfx/arcane-cast/projectile_spell.tres" id="2_swvrg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6sy4"]
+size = Vector2(56, 46.5)
+
+[node name="MagicProjectile" type="Area2D" unique_id=275152978]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_swvrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785808253]
+position = Vector2(-1, -0.25)
+shape = SubResource("RectangleShape2D_v6sy4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=194136221]
+sprite_frames = ExtResource("2_swvrg")
+animation = &"fly"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://od88hkj6shly"]
+
+[ext_resource type="PackedScene" uid="uid://cm28db8hpx3ar" path="res://scenes/magic_beam.tscn" id="1_fhgvh"]
+[ext_resource type="Script" uid="uid://bfmiuaec10t3l" path="res://scripts/spell.gd" id="1_uub3w"]
+
+[resource]
+script = ExtResource("1_uub3w")
+spell_name = "Beam Magico"
+projectile_scene = ExtResource("1_fhgvh")
+is_channeled = true
+metadata/_custom_type_script = "uid://bfmiuaec10t3l"
