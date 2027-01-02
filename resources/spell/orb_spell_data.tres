@@ -7,4 +7,5 @@
 script = ExtResource("1_12bos")
 spell_name = "Orbe Magico"
 projectile_scene = ExtResource("1_05chg")
+mana_cost = 15.0
 metadata/_custom_type_script = "uid://bfmiuaec10t3l"

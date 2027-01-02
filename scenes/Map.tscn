@@ -712,7 +712,7 @@ tile_map_data = PackedByteArray("AAD//wEAAQACAAoAAAAAAAEAAQAHAAoAAAABAAEAAQAHAAo
 tile_set = SubResource("TileSet_v6fml")
 
 [node name="Props" type="TileMapLayer" parent="." unique_id=1043258578]
-tile_map_data = PackedByteArray("AAD+////AAAAAAAAAAD7////AAAAAAAAAAD4////AAAAAAAAAAD7//n/AAAAAAAAAAABAPn/AAAAAAAAAAD4//n/AAAAAAAAAAD1//n/AAAAAAAAAAD1////AAAAAAAAAADy//n/AAAAAAAAAADy////AAAAAAAAAADv//n/AAAAAAAAAADv////AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+////AAAAAAAAAAD7////AAAAAAAAAAD4////AAAAAAAAAAD7//n/AAAAAAAAAAABAPn/AAAAAAAAAAD4//n/AAAAAAAAAAD1//n/AAAAAAAAAAD1////AAAAAAAAAADy//n/AAAAAAAAAADy////AAAAAAAAAADv//n/AAAAAAAAAADv////AAAAAAAAAAD6/wIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_inly4")
 
 [node name="YSortObjects" type="Node2D" parent="." unique_id=1563420598]

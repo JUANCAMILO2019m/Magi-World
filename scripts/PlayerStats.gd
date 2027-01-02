@@ -1,3 +1,4 @@
+
 extends Resource
 class_name PlayerStats
 
@@ -9,6 +10,12 @@ class_name PlayerStats
 @export var base_damage_multiplier: float = 1.0
 @export var base_speed: float = 200.0
 
+# Estadísticas de maná
+@export var base_max_mana: float = 100.0
+@export var current_mana: float = 100.0
+@export var mana_regeneration: float = 5.0
+@export var mana_per_level: float = 5.0
+
 # Cuánto aumenta cada stat por nivel
 @export var health_per_level: int = 10
 @export var damage_per_level: float = 0.1
@@ -19,12 +26,35 @@ func get_max_health() -> int:
 	return base_max_health + (health_per_level * (level - 1))
 
 
+func get_max_mana() -> float:
+	return base_max_mana + (mana_per_level * (level - 1))
+
+
 func get_damage_multiplier() -> float:
 	return base_damage_multiplier + (damage_per_level * (level - 1))
 
 
 func get_speed() -> float:
 	return base_speed + (speed_per_level * (level - 1))
+
+
+func regenerate_mana(delta: float) -> void:
+	current_mana = minf(
+		current_mana + mana_regeneration * delta,
+		get_max_mana()
+	)
+
+
+func has_mana(cost: float) -> bool:
+	return current_mana >= cost
+
+
+func consume_mana(cost: float) -> bool:
+	if not has_mana(cost):
+		return false
+
+	current_mana = maxf(0.0, current_mana - cost)
+	return true
 
 
 func add_xp(amount: int) -> bool:
@@ -41,5 +71,5 @@ func add_xp(amount: int) -> bool:
 
 
 func calculate_next_level_xp() -> int:
-	# Fórmula simple: cada nivel requiere 20% más XP que el anterior
+	# Cada nivel requiere 20% más XP que el anterior.
 	return int(100 * pow(1.2, level - 1))

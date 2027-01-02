@@ -19,6 +19,7 @@ var current_spell_index: int = 0
 var current_health: int
 var can_teleport: bool = true
 var choosing_teleport: bool = false
+var channel_mana_timer: float = 0.0
 
 var active_beam: Node = null
 var channeling_spell: Spell = null
@@ -34,6 +35,7 @@ func _ready() -> void:
 	print("Nivel: ", stats.level, " | Vida: ", current_health, "/", stats.get_max_health())
 
 
+
 func _physics_process(delta: float) -> void:
 
 	var direction = Input.get_vector(
@@ -42,54 +44,72 @@ func _physics_process(delta: float) -> void:
 		"ui_up",
 		"ui_down"
 	)
-	
+
+	stats.regenerate_mana(delta)
+
 	if Input.is_action_just_pressed("show_stats"):
 		show_stats()
-	
-	if channeling_spell != null and Input.is_action_just_released("attack"):
-		stop_channel()
+
+	# Control de canalización
+	if channeling_spell != null:
+
+		if Input.is_action_just_released("attack"):
+			stop_channel()
+			return
+
+		channel_mana_timer += delta
+
+		if channel_mana_timer >= 1.0:
+			channel_mana_timer -= 1.0
+
+			if not stats.consume_mana(channeling_spell.channel_mana_per_second):
+				print("Maná insuficiente. Canalización detenida.")
+				stop_channel()
+				return
+
+			print("Maná de canalización consumido: ",
+				channeling_spell.channel_mana_per_second,
+				" | Restante: ", stats.current_mana)
+
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 
 	if is_attacking:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
-	
-	# Activar modo de selección
+
+	# Activar selección de teletransporte
 	if Input.is_action_just_pressed("teleport") and can_teleport:
 		if teleport_spell != null:
 			choosing_teleport = true
 			print("Selecciona el destino del teletransporte")
 
-# Mientras seleccionamos el destino
 	if choosing_teleport:
 
 		velocity = Vector2.ZERO
 		play_idle()
 
-		# Cancelar con Escape
 		if Input.is_action_just_pressed("ui_cancel"):
 			choosing_teleport = false
 			return
 
-	# Confirmar destino con clic izquierdo
-	if Input.is_action_just_pressed("teleport_click"):
-		choosing_teleport = false
-		use_teleport(get_global_mouse_position())
+		if Input.is_action_just_pressed("teleport_click"):
+			choosing_teleport = false
+			use_teleport(get_global_mouse_position())
+			return
+
 		return
-		
+
+	# Movimiento
 	if direction != Vector2.ZERO:
 		last_attack_direction = direction.normalized()
 
 		if abs(direction.x) > abs(direction.y):
-			if direction.x > 0:
-				last_direction = "right"
-			else:
-				last_direction = "left"
+			last_direction = "right" if direction.x > 0 else "left"
 		else:
-			if direction.y > 0:
-				last_direction = "down"
-			else:
-				last_direction = "up"
+			last_direction = "down" if direction.y > 0 else "up"
 
 		hold_timer += delta
 
@@ -102,6 +122,7 @@ func _physics_process(delta: float) -> void:
 		hold_timer = 0.0
 		play_idle()
 
+	# Selección de hechizos
 	if Input.is_action_just_pressed("spell_1") and spells.size() > 0:
 		current_spell_index = 0
 		print("Hechizo seleccionado: ", spells[0].spell_name)
@@ -125,6 +146,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+
 func play_animation(animation_name: String) -> void:
 
 	if animated_sprite.sprite_frames.has_animation(animation_name):
@@ -145,7 +167,6 @@ func play_idle() -> void:
 	else:
 		play_animation("walk_" + last_direction)
 
-
 func launch_magic() -> void:
 
 	if spells.is_empty():
@@ -153,11 +174,21 @@ func launch_magic() -> void:
 		return
 
 	var spell: Spell = spells[current_spell_index]
-	
+
+	# Comprobar y consumir maná inicial
+	if not stats.consume_mana(spell.mana_cost):
+		print("Maná insuficiente para: ", spell.spell_name)
+		return
+
+	print("Maná inicial consumido: ", spell.mana_cost,
+		" | Restante: ", stats.current_mana)
+
+	# Hechizo canalizado
 	if spell.is_channeled:
 		start_channel(spell)
 		return
 
+	# Hechizo normal
 	var attack_name = spell.attack_animation_prefix + last_direction
 
 	can_attack = false
@@ -172,24 +203,27 @@ func launch_magic() -> void:
 		spawn_projectile(spell)
 
 		var remaining_time = spell.attack_duration - spell.spawn_delay
+
 		if remaining_time > 0.0:
 			await get_tree().create_timer(remaining_time).timeout
 
 		is_attacking = false
 		play_idle()
+
 	else:
 		print("No existe la animación: ", attack_name)
 		spawn_projectile(spell)
 
 	await get_tree().create_timer(spell.cooldown).timeout
 	can_attack = true
-
+	
 
 func start_channel(spell: Spell) -> void:
 
 	can_attack = false
 	is_attacking = true
 	channeling_spell = spell
+	channel_mana_timer = 0.0
 
 	var attack_name = spell.attack_animation_prefix + last_direction
 
@@ -198,6 +232,12 @@ func start_channel(spell: Spell) -> void:
 
 	active_beam = spawn_projectile(spell)
 
+	if active_beam == null:
+		print("ERROR: No se pudo crear el Beam")
+		channeling_spell = null
+		is_attacking = false
+		can_attack = true
+		play_idle()
 
 func stop_channel() -> void:
 
@@ -264,25 +304,39 @@ func show_stats() -> void:
 	print("Vida: ", current_health, "/", stats.get_max_health())
 	print("Velocidad: ", stats.get_speed())
 	print("Multiplicador de daño: ", stats.get_damage_multiplier())
+	print("Maná: ", snappedf(stats.current_mana, 0.1),
+	"/", stats.get_max_mana())
+	print("Regeneración de maná: ", stats.mana_regeneration, " por segundo")
 	print("===========================================")
 	
-func cast_teleport(spell: Spell, target_position: Vector2) -> void:
+
+func cast_teleport(spell: Spell, target_position: Vector2) -> bool:
 
 	is_attacking = true
 	velocity = Vector2.ZERO
 
-	# Calcular distancia entre jugador y mouse
 	var movement = target_position - global_position
 
 	# Limitar distancia máxima
 	if movement.length() > spell.teleport_distance:
 		movement = movement.normalized() * spell.teleport_distance
 
-	# Comprobar obstáculos
+	# Comprobar obstáculos antes de consumir maná
 	if test_move(global_transform, movement):
 		is_attacking = false
 		play_idle()
-		return
+		print("Teletransporte bloqueado por un obstáculo")
+		return false
+
+	# Comprobar y consumir maná
+	if not stats.consume_mana(spell.mana_cost):
+		is_attacking = false
+		play_idle()
+		print("Maná insuficiente para teletransportarse")
+		return false
+
+	print("Maná consumido por teletransporte: ", spell.mana_cost,
+		" | Maná restante: ", stats.current_mana)
 
 	# Ocultar mago
 	animated_sprite.visible = false
@@ -294,7 +348,7 @@ func cast_teleport(spell: Spell, target_position: Vector2) -> void:
 		global_position
 	)
 
-	# Teletransportar al destino
+	# Teletransportar
 	global_position += movement
 
 	# Animación de aparición
@@ -304,11 +358,13 @@ func cast_teleport(spell: Spell, target_position: Vector2) -> void:
 		global_position
 	)
 
-	# Mostrar mago
 	animated_sprite.visible = true
 
 	is_attacking = false
 	play_idle()
+
+	return true
+
 func play_teleport_effect(
 	spell: Spell,
 	animation_name: String,
@@ -356,12 +412,23 @@ func play_teleport_effect(
 
 	effect.queue_free()
 	
+
 func use_teleport(target_position: Vector2) -> void:
+
 	if not can_teleport:
 		return
+
 	if teleport_spell == null:
 		return
+
 	can_teleport = false
-	await cast_teleport(teleport_spell, target_position)
-	await get_tree().create_timer(teleport_cooldown).timeout
+
+	var successful = await cast_teleport(
+		teleport_spell,
+		target_position
+	)
+
+	if successful:
+		await get_tree().create_timer(teleport_cooldown).timeout
+
 	can_teleport = true
