@@ -7,5 +7,7 @@
 script = ExtResource("1_qljwm")
 spell_name = "Teleport"
 is_teleport = true
+teleport_distance = 300.0
 teleport_effect_scene = ExtResource("1_nad4g")
+mana_cost = 100.0
 metadata/_custom_type_script = "uid://bfmiuaec10t3l"

@@ -31,3 +31,7 @@ class_name Spell
 @export var teleport_distance: float = 120.0
 
 @export var teleport_effect_scene: PackedScene
+
+@export var mana_cost: float = 10.0
+
+@export var channel_mana_per_second: float = 8.0

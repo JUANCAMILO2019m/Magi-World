@@ -8,4 +8,5 @@ script = ExtResource("1_uub3w")
 spell_name = "Beam Magico"
 projectile_scene = ExtResource("1_fhgvh")
 is_channeled = true
+mana_cost = 5.0
 metadata/_custom_type_script = "uid://bfmiuaec10t3l"
